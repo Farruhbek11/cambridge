@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Aloqa - Cambridge{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <h2>Biz bilan Bog'laning</h2>
+        
+        <!-- Сообщения -->
+        {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="name" class="form-label">Ismingiz *</label>
+                <input type="text" class="form-control" id="name" name="name" required 
+                       placeholder="Ismingizni kiriting">
+            </div>
+            <div class="mb-3">
+                <label for="phone" class="form-label">Telefon raqamingiz *</label>
+                <input type="tel" class="form-control" id="phone" name="phone" required
+                       placeholder="+998901234567">
+                <div class="form-text">Biz sizga qayta qo'ng'iroq qilamiz</div>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email manzilingiz</label>
+                <input type="email" class="form-control" id="email" name="email"
+                       placeholder="email@example.com">
+            </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Xabaringiz *</label>
+                <textarea class="form-control" id="message" name="message" rows="5" required
+                          placeholder="Qanday kursga qiziqasiz? Savollaringiz bormi?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fas fa-paper-plane me-2"></i>Xabarni Yuborish
+            </button>
+        </form>
+    </div>
+    
+    <div class="col-md-6">
+        <h2>Kontakt Ma'lumotlari</h2>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">
+                    <i class="fas fa-school me-2"></i>Cambridge O'quv Markazi
+                </h5>
+                
+                <div class="contact-item mb-3">
+                    <h6><i class="fas fa-map-marker-alt text-danger me-2"></i>Manzil:</h6>
+                    <p class="ms-4">Toshkent shahar, Yunusobod tumani</p>
+                </div>
+                
+                <div class="contact-item mb-3">
+                    <h6><i class="fas fa-phone text-success me-2"></i>Telefon:</h6>
+                    <p class="ms-4">
+                        <a href="tel:+998901234567" class="text-decoration-none">+998 90 123 45 67</a><br>
+                        <a href="tel:+998712345678" class="text-decoration-none">+998 71 234 56 78</a>
+                    </p>
+                </div>
+                
+                <div class="contact-item mb-3">
+                    <h6><i class="fas fa-envelope text-warning me-2"></i>Email:</h6>
+                    <p class="ms-4">
+                        <a href="mailto:info@cambridge.uz" class="text-decoration-none">info@cambridge.uz</a>
+                    </p>
+                </div>
+                
+                <div class="contact-item mb-3">
+                    <h6><i class="fas fa-clock text-info me-2"></i>Ish vaqti:</h6>
+                    <p class="ms-4">Dushanba - Shanba: 9:00 - 18:00<br>Yakshanba: Dam olish kuni</p>
+                </div>
+                
+                <div class="mt-4">
+                    <h6>Ijtimoiy tarmoqlar:</h6>
+                    <div class="social-links">
+                        <a href="#" class="btn btn-outline-primary btn-sm me-2">
+                            <i class="fab fa-telegram"></i> Telegram
+                        </a>
+                        <a href="#" class="btn btn-outline-primary btn-sm me-2">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                        <a href="#" class="btn btn-outline-primary btn-sm">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

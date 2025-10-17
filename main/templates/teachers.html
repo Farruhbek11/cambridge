@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}O'qituvchilar - Cambridge{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Bizning O'qituvchilar</h1>
+
+<div class="row">
+    {% for teacher in teachers %}
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    {% if teacher.photo %}
+                    <img src="{{ teacher.photo.url }}" class="img-fluid rounded-start" alt="{{ teacher.first_name }}">
+                    {% endif %}
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ teacher.first_name }} {{ teacher.last_name }}</h5>
+                        <p class="card-text">{{ teacher.bio }}</p>
+                        <p class="card-text">
+                            <strong>Tajriba:</strong> {{ teacher.experience }} yil<br>
+                            <strong>Mutaxassislik:</strong> {{ teacher.specialization }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <p>O'qituvchilar ro'yxati hozircha mavjud emas.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

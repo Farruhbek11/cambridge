@@ -1,0 +1,262 @@
+{% extends 'base.html' %}
+
+{% block title %}Kurslar - Cambridge O'quv Markazi{% endblock %}
+
+{% block extra_css %}
+<style>
+    .course-card {
+        transition: all 0.3s ease;
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        height: 100%;
+    }
+    
+    .course-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+    
+    .course-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    
+    .course-level-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(255,255,255,0.9);
+        color: #667eea;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+    
+    .price-tag {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #28a745;
+    }
+    
+    .feature-list {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .feature-list li {
+        padding: 5px 0;
+        border-bottom: 1px solid #f8f9fa;
+    }
+    
+    .feature-list li:before {
+        content: "✓";
+        color: #28a745;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+    
+    .filter-buttons .btn {
+        margin: 5px;
+        border-radius: 25px;
+    }
+    
+    .course-image {
+        height: 200px;
+        object-fit: cover;
+    }
+    
+    .duration-badge {
+        background: #17a2b8;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section text-center text-white py-5 mb-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px;">
+    <div class="container">
+        <h1 class="display-5 fw-bold">Bizning Kurslar</h1>
+        <p class="lead fs-5">Eng zamonaviy o'quv dasturlari va tajribali o'qituvchilar</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Filter Buttons -->
+    <div class="text-center mb-5">
+        <div class="filter-buttons">
+            <button class="btn btn-outline-primary active" data-filter="all">Barchasi</button>
+            <button class="btn btn-outline-primary" data-filter="beginner">Boshlang'ich</button>
+            <button class="btn btn-outline-primary" data-filter="elementary">Elementar</button>
+            <button class="btn btn-outline-primary" data-filter="intermediate">O'rta</button>
+            <button class="btn btn-outline-primary" data-filter="upper_intermediate">O'rtadan Yuqori</button>
+            <button class="btn btn-outline-primary" data-filter="advanced">Ilg'or</button>
+        </div>
+    </div>
+
+    <!-- Courses Grid -->
+    <div class="row" id="courses-grid">
+        {% for course in courses %}
+        <div class="col-lg-4 col-md-6 mb-4 course-item" data-level="{{ course.level }}">
+            <div class="card course-card shadow-sm">
+                {% if course.image %}
+                <img src="{{ course.image.url }}" class="card-img-top course-image" alt="{{ course.title }}">
+                {% else %}
+                <div class="course-image bg-light d-flex align-items-center justify-content-center">
+                    <i class="fas fa-book-open fa-3x text-muted"></i>
+                </div>
+                {% endif %}
+                
+                <div class="course-level-badge">
+                    {{ course.get_level_display }}
+                </div>
+                
+                <div class="card-body">
+                    <h5 class="card-title fw-bold text-primary">{{ course.title }}</h5>
+                    <p class="card-text text-muted">{{ course.description|truncatewords:20 }}</p>
+                    
+                    <div class="mb-3">
+                        <span class="badge duration-badge">
+                            <i class="fas fa-clock me-1"></i>{{ course.duration }}
+                        </span>
+                        <span class="badge bg-secondary">
+                            <i class="fas fa-users me-1"></i>12 o'quvchi
+                        </span>
+                    </div>
+                    
+                    <ul class="feature-list">
+                        <li>Video darslar</li>
+                        <li>Interaktiv mashqlar</li>
+                        <li>Progress monitoring</li>
+                        <li>Certificate</li>
+                    </ul>
+                </div>
+                
+                <div class="card-footer bg-transparent border-top-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="price-tag">{{ course.price }} so'm</div>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#courseModal{{ course.id }}">
+                            <i class="fas fa-info-circle me-1"></i>Batafsil
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Modal -->
+        <div class="modal fade" id="courseModal{{ course.id }}" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">{{ course.title }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                {% if course.image %}
+                                <img src="{{ course.image.url }}" class="img-fluid rounded" alt="{{ course.title }}">
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Daraja:</strong> {{ course.get_level_display }}</p>
+                                <p><strong>Davomiylik:</strong> {{ course.duration }}</p>
+                                <p><strong>Narx:</strong> {{ course.price }} so'm</p>
+                                <p><strong>Darslar:</strong> Haftasiga 3 marta</p>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <h6>Kurs Tavsifi:</h6>
+                            <p>{{ course.description }}</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Yopish</button>
+                        <a href="{% url 'contact' %}?course={{ course.title }}" class="btn btn-primary">
+                            <i class="fas fa-edit me-1"></i>Kursga Yozilish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <div class="empty-state">
+                <i class="fas fa-book-open fa-4x text-muted mb-3"></i>
+                <h4>Hozircha kurslar mavjud emas</h4>
+                <p class="text-muted">Tez orada yangi kurslar qo'shiladi</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- CTA Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="cta-section bg-light p-5 rounded text-center">
+                <h3>O'zingizga Mos Kursni Topolmadingizmi?</h3>
+                <p class="lead">Biz sizga shaxsiy konsultatsiya beramiz va eng yaxshi kursni tanlashda yordam beramiz</p>
+                <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-headset me-2"></i>Bepul Konsultatsiya
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.filter-buttons .btn');
+    const courseItems = document.querySelectorAll('.course-item');
+    
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            // Add active class to clicked button
+            this.classList.add('active');
+            
+            const filterValue = this.getAttribute('data-filter');
+            
+            courseItems.forEach(item => {
+                if (filterValue === 'all' || item.getAttribute('data-level') === filterValue) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+    
+    // Add animation on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+    
+    // Observe course cards
+    document.querySelectorAll('.course-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'all 0.6s ease';
+        observer.observe(card);
+    });
+});
+</script>
+{% endblock %}
